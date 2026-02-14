@@ -1,0 +1,149 @@
+body{
+    margin:0;
+    font-family:'Segoe UI',sans-serif;
+    background:linear-gradient(135deg,#ff4da6,#b5179e,#7209b7);
+    min-height:100vh;
+    overflow:hidden;
+    color:white;
+}
+
+/* MAIN LAYOUT */
+
+.main-container{
+    width:600px;
+    margin:60px auto;
+    text-align:center;
+    position:relative;
+    z-index:2;
+}
+
+/* TITLE */
+
+.main-title{
+    font-size:42px;
+    background:linear-gradient(45deg,#ffffff,#ffccff);
+    background-clip:text;
+    -webkit-background-clip:text;
+    color:transparent;
+    text-shadow:0 0 20px rgba(255,255,255,0.5);
+    animation:glow 2s infinite alternate;
+}
+
+
+@keyframes glow{
+    from{text-shadow:0 0 10px white;}
+    to{text-shadow:0 0 25px pink;}
+}
+
+.madeby{
+    font-size:14px;
+    margin-bottom:20px;
+}
+
+/* IMAGE */
+
+.image-wrapper{
+    padding:10px;
+    border-radius:25px;
+    background:linear-gradient(45deg,#ff6ec4,#7873f5);
+    display:inline-block;
+    box-shadow:0 0 40px rgba(255,255,255,0.4);
+}
+
+.image-wrapper img {
+    width: 50px;
+    height: 100px;
+    object-fit: cover;
+}
+
+
+/* MESSAGE */
+
+.message-box{
+    margin-top:25px;
+    font-size:18px;
+    line-height:1.8;
+}
+
+/* BUTTON */
+
+.love-button{
+    margin-top:30px;
+    padding:15px 40px;
+    border:none;
+    border-radius:40px;
+    font-size:16px;
+    background:linear-gradient(45deg,#ff4da6,#7209b7);
+    color:white;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.love-button:hover{
+    transform:scale(1.1);
+}
+
+/* FINAL TEXT */
+
+.final-text{
+    display:none;
+    margin-top:25px;
+    font-size:22px;
+    font-weight:bold;
+}
+
+/* HEARTS */
+
+.heart{
+    position:fixed;
+    bottom:-20px;
+    animation:floatUp 6s linear forwards;
+}
+
+@keyframes floatUp{
+    to{transform:translateY(-110vh);opacity:0;}
+}
+
+/* SPARKLES */
+
+.sparkle{
+    position:fixed;
+    width:5px;
+    height:5px;
+    background:white;
+    border-radius:50%;
+    animation:fade 2s forwards;
+}
+
+@keyframes fade{
+    to{opacity:0;}
+}
+
+/* PETALS */
+
+.petal{
+    position:fixed;
+    top:-20px;
+    width:15px;
+    height:15px;
+    background:pink;
+    border-radius:50%;
+    animation:fall 8s linear forwards;
+}
+
+@keyframes fall{
+    to{transform:translateY(110vh);opacity:0;}
+}
+
+/* CURSOR GLOW */
+
+.cursor-glow{
+    position:fixed;
+    width:150px;
+    height:150px;
+    background:radial-gradient(circle,rgba(255,255,255,0.4),transparent);
+    border-radius:50%;
+    pointer-events:none;
+    transform:translate(-50%,-50%);
+    z-index:1;
+}

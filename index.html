@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Pixie ❤️ Munna</title>
+<link rel="stylesheet" href="index.css">
+</head>
+<body>
+
+<div class="cursor-glow"></div>
+<div class="floating-hearts"></div>
+<div class="sparkles"></div>
+<div class="petals"></div>
+
+<div class="main-container">
+
+    <h1 class="main-title">Pixie ❤️ Munna</h1>
+    <p class="madeby">Made with endless love by Poojitha 💖</p>
+
+    <div class="image-wrapper">
+        <img src="images/image.png" alt="image">
+    </div>
+
+    <div class="message-box">
+        <p id="typing"></p>
+    </div>
+
+    <button class="love-button" onclick="finalMessage()">
+        Click Here Dear 💌
+    </button>
+
+    <div class="final-text" id="finalText">
+              LOVE YOU - 
+        BE MY VALENTINE FOREVER 💜✨
+                
+    </div>
+
+</div>
+
+<script>
+
+/* TYPEWRITER */
+
+const message = "Munna 💕...You are not just someone I love,you are someone I need beside me-Today, tomorrow, and always. 💖 You walked into my life and became my whole world✨ .You are not just my love — you are my everything. ❤️";
+
+
+let i = 0;
+function typeWriter(){
+    if(i < message.length){
+        document.getElementById("typing").innerHTML += message.charAt(i);
+        i++;
+        setTimeout(typeWriter, 35);
+    }
+}
+typeWriter();
+
+/* FINAL MESSAGE */
+
+function finalMessage(){
+    document.getElementById("finalText").style.display = "block";
+}
+
+/* FLOATING HEARTS */
+
+function createHeart(){
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML="❤";
+    heart.style.left=Math.random()*100+"vw";
+    heart.style.fontSize=(Math.random()*20+15)+"px";
+    document.querySelector(".floating-hearts").appendChild(heart);
+    setTimeout(()=>heart.remove(),6000);
+}
+setInterval(createHeart,400);
+
+/* SPARKLES */
+
+function createSparkle(){
+    const sparkle = document.createElement("div");
+    sparkle.classList.add("sparkle");
+    sparkle.style.left=Math.random()*100+"vw";
+    sparkle.style.top=Math.random()*100+"vh";
+    document.querySelector(".sparkles").appendChild(sparkle);
+    setTimeout(()=>sparkle.remove(),2000);
+}
+setInterval(createSparkle,300);
+
+/* PETALS */
+
+function createPetal(){
+    const petal=document.createElement("div");
+    petal.classList.add("petal");
+    petal.style.left=Math.random()*100+"vw";
+    document.querySelector(".petals").appendChild(petal);
+    setTimeout(()=>petal.remove(),8000);
+}
+setInterval(createPetal,800);
+
+/* CURSOR GLOW */
+
+document.addEventListener("mousemove",function(e){
+    const glow=document.querySelector(".cursor-glow");
+    glow.style.left=e.clientX+"px";
+    glow.style.top=e.clientY+"px";
+});
+
+</script>
+
+</body>
+</html>
